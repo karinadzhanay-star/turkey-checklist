@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇹🇷 ЧЕК-ЛИСТ ДЛЯ ПОДГОТОВКИ К СОБЕСЕДОВАНИЮ В ТУРЦИИ</title>
+  <style>
+    :root {
+      --bg: #F7F3EC;              /* Тёплый песочно-бежевый фон */
+      --surface: #FFFDF9;         /* Кремовые карточки */
+      --surface-alt: #EFE9DF;     /* Мягкий бежевый оттенок для блоков */
+      --border: #DFD6C7;          /* Песочная граница */
+      --text: #1E293B;            /* Глубокий графитово-синий текст */
+      --text-muted: #5A6577;      /* Приглушённый серо-голубой */
+      --primary: #2B6CB0;         /* Глубокий морской синий */
+      --primary-hover: #1E4E8C;
+      --primary-light: #E6F0FA;   /* Нежно-голубой акцент */
+      --accent: #4A90E2;          /* Небесно-голубой */
+      --sand-dark: #8C7355;       /* Тёплый песочно-карамельный акцент */
+      --sand-light: #F3ECE0;
+      --success: #2F7A5B;
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(43, 108, 176, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== ЛИПКАЯ ШАПКА (STICKY HEADER) ==================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 236, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #2B6CB0, #4A90E2);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(43, 108, 176, 0.2);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 350px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.16);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .progress-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .progress-bar-wrap {
+      width: 85px;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4A90E2, #2B6CB0);
+      transition: width 0.3s ease;
+    }
+
+    .progress-text {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .btn-header {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .btn-header:hover {
+      background: var(--primary-light);
+      border-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .btn-header.active-mode {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover,
+    .nav-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(43, 108, 176, 0.2);
+    }
+
+    /* ==================== ОСНОВНОЙ КОНТЕЙНЕР ==================== */
+    .main-container {
+      max-width: 1180px;
+      margin: 24px auto 80px;
+      padding: 0 16px;
+    }
+
+    .page-section {
+      scroll-margin-top: 120px;
+      margin-bottom: 28px;
+    }
+
+    /* ==================== ГЕРОЙ-БЛОК (HERO) ==================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #2B6CB0 0%, #4A90E2 56%, #C8B69E 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 34px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(43, 108, 176, 0.14);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .hero-photo-frame {
+      width: 220px;
+      height: 260px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 253, 249, 0.24), rgba(230, 240, 250, 0.14));
+      border: 2px solid rgba(255, 253, 249, 0.65);
+      box-shadow: 0 8px 24px rgba(20, 45, 75, 0.22);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .hero-photo-frame.has-photo img {
+      display: block;
+    }
+
+    .hero-photo-placeholder {
+      text-align: center;
+      padding: 18px;
+      color: #fff;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-photo-frame.has-photo .hero-photo-placeholder {
+      display: none;
+    }
+
+    .photo-upload-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-upload-photo {
+      background: rgba(255, 253, 249, 0.24);
+      color: #fff;
+      border: 1px solid rgba(255, 253, 249, 0.65);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-upload-photo:hover {
+      background: rgba(255, 253, 249, 0.4);
+    }
+
+    .btn-remove-photo {
+      background: rgba(30, 41, 59, 0.65);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .hero-text-col {
+      z-index: 1;
+    }
+
+    .hero-text-col h1 {
+      font-size: clamp(1.55rem, 2.9vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(20, 45, 75, 0.18);
+    }
+
+    .hero-text-col p {
+      font-size: 1.12rem;
+      font-weight: 500;
+      line-height: 1.55;
+      max-width: 700px;
+      background: rgba(255, 253, 249, 0.16);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border-left: 4px solid #FFFDF9;
+    }
+
+    /* ==================== КАРТОЧКИ И ВСТУПИТЕЛЬНЫЕ БЛОКИ ==================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .intro-text p {
+      margin-bottom: 14px;
+      font-size: 1.03rem;
+    }
+
+    .intro-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-box {
+      background: var(--primary-light);
+      border: 1px solid rgba(43, 108, 176, 0.22);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .guide-box h3 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .guide-box ul {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    .guide-box li {
+      margin-bottom: 6px;
+    }
+
+    .important-note {
+      background: var(--sand-light);
+      border-left: 4px solid var(--sand-dark);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+
+    .important-note strong {
+      color: #6B5335;
+    }
+
+    /* ==================== НАВИГАЦИЯ ПО ШПАРГАЛКЕ ==================== */
+    .nav-slide-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F3ECE0 100%);
+      border: 2px solid #D5C8B4;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(43, 108, 176, 0.05);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .toc-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--accent);
+      transition: background 0.2s;
+    }
+
+    .toc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .toc-card:hover::before {
+      background: var(--primary);
+    }
+
+    .toc-num {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .toc-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .toc-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .toc-arrow {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* ==================== ЭЛЕМЕНТЫ ЧЕК-ЛИСТА ==================== */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin-bottom: 12px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .check-item.checked {
+      background: #EEF7F3;
+      border-color: #B4D9C7;
+    }
+
+    .check-item.checked .item-heading {
+      color: var(--success);
+    }
+
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      margin-top: 2px;
+      cursor: pointer;
+      position: relative;
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+
+    .custom-checkbox:checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .custom-checkbox:checked::after {
+      content: '✓';
+      position: absolute;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      left: 4px;
+      top: -1px;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-heading {
+      font-weight: 700;
+      font-size: 1.03rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .tr-text {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .ru-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .answer-block {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      position: relative;
+    }
+
+    .answer-tr {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .answer-ru {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .poem-box {
+      white-space: pre-line;
+      background: var(--surface);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      margin: 8px 0;
+      font-size: 0.93rem;
+    }
+
+    body.hide-answers .answer-block:not(.revealed) {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.hide-answers .answer-block:not(.revealed) > * {
+      filter: blur(6px);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    body.hide-answers .answer-block:not(.revealed)::before {
+      content: '👁 Нажмите, чтобы проверить ответ';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      z-index: 2;
+    }
+
+    /* ==================== РАЗДЕЛ 2: ТАЙМЛАЙН КЛЮЧЕВЫХ ДАТ ==================== */
+    .era-group {
+      margin-bottom: 24px;
+    }
+
+    .era-title {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(43, 108, 176, 0.2);
+    }
+
+    .timeline-list {
+      border-left: 3px solid #BBD6F2;
+      margin-left: 12px;
+      padding-left: 20px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 20px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+    }
+
+    .timeline-item.checked {
+      background: #EEF7F3;
+      border-color: #B4D9C7;
+    }
+
+    .date-badge {
+      display: inline-block;
+      background: var(--sand-light);
+      color: #6B5335;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+
+    .date-tr {
+      margin-top: 6px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    /* ==================== РАЗДЕЛЫ 3 И 6: КАРТОЧКИ С ФОТО СТРОГО ВВЕРХУ ==================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .media-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(43, 108, 176, 0.05);
+      transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+    }
+
+    .media-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .media-card.checked {
+      background: #EEF7F3;
+      border-color: #B4D9C7;
+    }
+
+    /* ПЕРВЫЙ ДОЧЕРНИЙ ЭЛЕМЕНТ КАРТОЧКИ — БЛОК ФОТО В САМОМ ВЕРХУ (height: 190px) */
+    .card-top-photo {
+      width: 100%;
+      height: 190px;
+      position: relative;
+      background: linear-gradient(135deg, #E6F0FA 0%, #F3ECE0 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-top-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      z-index: 1;
+    }
+
+    .card-top-photo.has-photo img {
+      display: block;
+    }
+
+    .card-photo-stub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--primary);
+      text-align: center;
+      padding: 12px;
+      z-index: 1;
+    }
+
+    .card-top-photo.has-photo .card-photo-stub {
+      display: none;
+    }
+
+    .stub-caption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .card-photo-actions {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .btn-slot-upload {
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--primary);
+      border: 1px solid rgba(43, 108, 176, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.1);
+      transition: all 0.2s;
+    }
+
+    .btn-slot-upload:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-slot-remove {
+      background: rgba(30, 41, 59, 0.78);
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .card-top-photo.has-photo .btn-slot-remove {
+      display: inline-block;
+    }
+
+    /* ВТОРОЙ ДОЧЕРНИЙ ЭЛЕМЕНТ КАРТОЧКИ — ТЕЛО С ЗАГОЛОВКОМ И ОПИСАНИЕМ (НИЖЕ ФОТО) */
+    .media-card-body {
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* ==================== ПРОЧИЕ ЭЛЕМЕНТЫ РАЗДЕЛОВ ==================== */
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .name-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .mini-list {
+      list-style: none;
+    }
+
+    .mini-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .mini-list li:last-child {
+      border-bottom: none;
+    }
+
+    .hint-banner {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    /* ==================== РАЗДЕЛ 7: ТРАДИЦИИ, ПРАЗДНИКИ И ОБЫЧАИ ==================== */
+    .tradition-subblock {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .tradition-subblock h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .tradition-subblock ul,
+    .tradition-subblock ol {
+      padding-left: 22px;
+      margin-top: 8px;
+    }
+
+    .tradition-subblock li {
+      margin-bottom: 6px;
+    }
+
+    /* ==================== РАЗДЕЛ 8: 62 ДОПОЛНИТЕЛЬНЫХ ВОПРОСА (БЕЗ ГАЛОЧЕК) ==================== */
+    .info-notice {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .extra-q-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .extra-q-card:hover {
+      border-color: var(--accent);
+    }
+
+    .extra-q-num {
+      background: var(--sand-light);
+      color: #6B5335;
+      font-weight: 800;
+      font-size: 0.88rem;
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .extra-q-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .extra-q-ru {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .extra-q-tr {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    /* ==================== КНОПКА «↑ ВЕРНУТЬСЯ В ОГЛАВЛЕНИЕ» В КОНЦЕ РАЗДЕЛА ==================== */
+    .back-to-toc-wrap {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-back-toc {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(43, 108, 176, 0.22);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-back-toc:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== ПЛАВАЮЩАЯ КНОПКА «↑ НАВЕРХ» ==================== */
+    .floating-top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 150;
+      background: var(--primary);
+      color: #fff;
+      border: 2px solid #FFFDF9;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(30, 41, 59, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s, background 0.2s;
+    }
+
+    .floating-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .floating-top-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ==================== МОДАЛЬНОЕ ОКНО СБРОСА ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 41, 59, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-card h3 {
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-confirm-yes {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-search {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      display: none;
+      margin-bottom: 20px;
+    }
+
+    /* ==================== АДАПТИВНОСТЬ ==================== */
+    @media (max-width: 768px) {
+      .hero-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px 18px;
+        gap: 20px;
+      }
+
+      .hero-photo-frame {
+        width: 195px;
+        height: 235px;
+      }
+
+      .hero-text-col p {
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .page-section {
+        scroll-margin-top: 145px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. ВЕРХНЯЯ ЛИПКАЯ ПАНЕЛЬ (STICKY HEADER) ==================== -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand" onclick="scrollToSection('top-hero')">
+          <span class="brand-badge">🇹🇷 TR / Qırım</span>
+          <span>Чек-лист для подготовки к собеседованию</span>
+        </div>
+
+        <div class="header-controls">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Поиск по всей странице..."
+              oninput="handleSearch(this.value)"
+            >
+            <button class="search-clear" id="searchClearBtn" onclick="clearSearch()" title="Очистить поиск">✕</button>
+          </div>
+
+          <div class="progress-widget" title="Ваш прогресс по чек-листу">
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">0 / 0</span>
+          </div>
+
+          <button class="btn-header" id="toggleAnswersBtn" onclick="toggleSelfTestMode()">
+            👁 Скрыть ответы
+          </button>
+
+          <button class="btn-header" onclick="openResetModal()" title="Сбросить все галочки">
+            ↺ Сброс
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs" aria-label="Разделы шпаргалки">
+        <button class="nav-tab active" data-target="top-hero" onclick="scrollToSection('top-hero')">В начало</button>
+        <button class="nav-tab" data-target="toc" onclick="scrollToSection('toc')">Оглавление</button>
+        <button class="nav-tab" data-target="sec-1" onclick="scrollToSection('sec-1')">1. Личные</button>
+        <button class="nav-tab" data-target="sec-2" onclick="scrollToSection('sec-2')">2. Даты</button>
+        <button class="nav-tab" data-target="sec-3" onclick="scrollToSection('sec-3')">3. Личности</button>
+        <button class="nav-tab" data-target="sec-4" onclick="scrollToSection('sec-4')">4. Символы и события</button>
+        <button class="nav-tab" data-target="sec-5" onclick="scrollToSection('sec-5')">5. Культура и язык</button>
+        <button class="nav-tab" data-target="sec-6" onclick="scrollToSection('sec-6')">6. Кухня</button>
+        <button class="nav-tab" data-target="sec-7" onclick="scrollToSection('sec-7')">7. Традиции и праздники</button>
+        <button class="nav-tab" data-target="sec-8" onclick="scrollToSection('sec-8')">8. Доп. вопросы</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ (СПЛОШНАЯ ПРОКРУТКА) ==================== -->
+  <main class="main-container">
+    <div class="empty-search" id="emptySearchMsg">
+      По вашему запросу ничего не найдено. Попробуйте изменить слово или очистить поиск.
+    </div>
+
+    <!-- 2. ГЛАВНЫЙ ПРИВЕТСТВЕННЫЙ БЛОК (HERO) -->
+    <section class="page-section" id="top-hero">
+      <div class="hero-banner">
+        <div class="hero-photo-col">
+          <div class="hero-photo-frame" id="heroPhotoFrame">
+            <img id="authorPhotoImg" src="" alt="Фото автора">
+            <div class="hero-photo-placeholder">
+              <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6"></path>
+              </svg>
+              <span>Фото автора</span>
+            </div>
+          </div>
+
+          <input type="file" id="authorPhotoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event, 'author')">
+          <div class="photo-upload-actions">
+            <button type="button" class="btn-upload-photo" onclick="document.getElementById('authorPhotoInput').click()">
+              📷 Загрузить фото
+            </button>
+            <button type="button" class="btn-remove-photo" id="removeAuthorPhotoBtn" onclick="removePhoto('author')">
+              Удалить
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-text-col">
+          <h1>🇹🇷 ЧЕК-ЛИСТ ДЛЯ ПОДГОТОВКИ К СОБЕСЕДОВАНИЮ В ТУРЦИИ</h1>
+          <p>Планируешь подавать документы на гражданство Турции по крымскотатарскому происхождению? Тогда эта шпаргалка для тебя!</p>
+        </div>
+      </div>
+
+      <div class="card intro-text">
+        <p>Я сама прошла путь от подачи документов до приглашения на собеседование и сейчас тоже готовлюсь к нему. В процессе поняла, что вопросов может быть довольно много: история и культура крымских татар, известные личности, традиции, национальная кухня, география и даже отдельные слова на крымскотатарском языке.</p>
+        <p>Поэтому решила собрать всё, что нашла и подготовила для себя, в один файл и поделиться с тобой.</p>
+        <p>Здесь ты найдёшь вопросы, возможные ответы на турецком языке и перевод на русский, чтобы тебе было проще учить материал и проверять себя.</p>
+      </div>
+
+      <div class="guide-box">
+        <h3>Как пользоваться чек-листом:</h3>
+        <ul>
+          <li>Отмечай галочками пройденные темы — прогресс сохраняется автоматически.</li>
+          <li>Используй быстрый поиск вверху страницы, чтобы мгновенно найти нужную дату, термин или вопрос.</li>
+          <li>Включай режим самопроверки («👁 Скрыть ответы»), чтобы тренировать память и отвечать самостоятельно.</li>
+          <li>Загружай свои фотографии в карточки деятелей, блюд и в главный блок.</li>
+        </ul>
+        <p><strong>Надеюсь, этот материал поможет тебе чувствовать себя увереннее на собеседовании. ❤️</strong></p>
+      </div>
+
+      <div class="important-note">
+        <strong>Важно:</strong> вопросы на собеседовании индивидуальны и зависят от комиссии и вашей семейной истории. Часть диалектных слов и традиционных рецептов (например, <em>Къыгъаша</em>) стоит дополнительно уточнить у старших в семье.
+      </div>
+    </section>
+
+    <!-- 3. БЛОК «НАВИГАЦИЯ ПО ШПАРГАЛКЕ» -->
+    <section class="page-section" id="toc">
+      <div class="card nav-slide-card">
+        <h2 class="card-title">📑 Навигация по шпаргалке</h2>
+        <p style="color: var(--text-muted);">Нажмите на любую карточку ниже для плавного перехода к разделу или просто прокручивайте страницу вниз.</p>
+
+        <div class="toc-grid">
+          <button class="toc-card" onclick="scrollToSection('sec-1')">
+            <span class="toc-num">Раздел 1</span>
+            <div class="toc-title">Личные вопросы</div>
+            <div class="toc-desc">Семья, предки, города Крыма, переезд в Турцию, знание языка и традиций.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-2')">
+            <span class="toc-num">Раздел 2</span>
+            <div class="toc-title">Ключевые даты</div>
+            <div class="toc-desc">Ханство, период Российской империи, XX век, возвращение и современность.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-3')">
+            <span class="toc-num">Раздел 3</span>
+            <div class="toc-title">Известные личности</div>
+            <div class="toc-desc">14 выдающихся крымских татар с фото-слотом сверху и описанием.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-4')">
+            <span class="toc-num">Раздел 4</span>
+            <div class="toc-title">Организации, события и символы</div>
+            <div class="toc-desc">Курултай, Меджлис, Милли Фирка, Тарак тамга, Хайтарма, автономия.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-5')">
+            <span class="toc-num">Раздел 5</span>
+            <div class="toc-title">Культура и язык</div>
+            <div class="toc-desc">Диалекты, родственники, гимн, «Чын», одежда и города Крыма.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-6')">
+            <span class="toc-num">Раздел 6</span>
+            <div class="toc-title">Кухня</div>
+            <div class="toc-desc">12 национальных блюд с фото-слотом сверху и описанием приготовления.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-7')">
+            <span class="toc-num">Раздел 7</span>
+            <div class="toc-title">Традиции, праздники и обычаи</div>
+            <div class="toc-desc">Поминки, праздники, свадьба, повседневные обычаи и вопросы.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+
+          <button class="toc-card" onclick="scrollToSection('sec-8')">
+            <span class="toc-num">Раздел 8</span>
+            <div class="toc-title">Дополнительные вопросы (62 вопроса)</div>
+            <div class="toc-desc">Полный справочный список вопросов на русском и турецком языках.</div>
+            <div class="toc-arrow">Перейти к разделу ↓</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. РАЗДЕЛ 1: ЛИЧНЫЕ ВОПРОСЫ -->
+    <section class="page-section" id="sec-1">
+      <div class="card">
+        <h2 class="card-title">1. Личные вопросы</h2>
+        <div id="sec1Container"></div>
+        <div class="hint-banner">
+          Совет: заранее запишите и проговорите вслух названия сёл и городов Крыма, откуда родом ваши бабушки и дедушки (как историческое крымскотатарское название, так и современное).
+        </div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. РАЗДЕЛ 2: КЛЮЧЕВЫЕ ДАТЫ -->
+    <section class="page-section" id="sec-2">
+      <div class="card">
+        <h2 class="card-title">2. Ключевые даты</h2>
+        <div id="sec2Container"></div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. РАЗДЕЛ 3: ИЗВЕСТНЫЕ ЛИЧНОСТИ -->
+    <section class="page-section" id="sec-3">
+      <div class="card">
+        <h2 class="card-title">3. Известные личности</h2>
+        <p style="margin-bottom: 16px;">
+          <span class="tr-text">Bilinen Kırım Tatarlarını sayınız.</span> — <span class="ru-sub">Назовите известных крымских татар.</span>
+        </p>
+        <div class="cards-grid" id="sec3Container"></div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. РАЗДЕЛ 4: ОРГАНИЗАЦИИ, СОБЫТИЯ И СИМВОЛЫ -->
+    <section class="page-section" id="sec-4">
+      <div class="card">
+        <h2 class="card-title">4. Организации, события и символы</h2>
+        <div id="sec4Container"></div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. РАЗДЕЛ 5: КУЛЬТУРА И ЯЗЫК -->
+    <section class="page-section" id="sec-5">
+      <div class="card">
+        <h2 class="card-title">5. Культура и язык</h2>
+        <div id="sec5Container"></div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. РАЗДЕЛ 6: КУХНЯ -->
+    <section class="page-section" id="sec-6">
+      <div class="card">
+        <h2 class="card-title">6. Кухня</h2>
+        <p style="margin-bottom: 16px;">
+          <span class="tr-text">Kırım Tatar mutfağına ait hangi yemekleri biliyorsunuz ve nasıl yapılır?</span> — <span class="ru-sub">Какие блюда крымскотатарской кухни вы знаете и как они готовятся?</span>
+        </p>
+        <div class="cards-grid" id="sec6Container"></div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. РАЗДЕЛ 7: ТРАДИЦИИ, ПРАЗДНИКИ И ОБЫЧАИ КРЫМСКИХ ТАТАР -->
+    <section class="page-section" id="sec-7">
+      <div class="card">
+        <h2 class="card-title">7. Традиции, праздники и обычаи крымских татар</h2>
+        <p style="margin-bottom: 18px; font-weight: 500;">
+          Крымскотатарская культура основана на семейных ценностях, гостеприимстве, уважении к старшим и сохранении национальных традиций.
+        </p>
+
+        <div class="tradition-subblock searchable-item">
+          <h3>7.1. Поминальные традиции</h3>
+          <p>На поминки традиционно готовят плов, халву и лахшу, читают Коран и раздают садака. Поминают умерших на 3-й, 7-й и 40-й день, а также в годовщину.</p>
+          <p style="margin-top: 8px; font-weight: 700; color: var(--primary);">На турецком:</p>
+          <ul>
+            <li><strong>Pilâv</strong> — плов.</li>
+            <li><strong>Lâhşa</strong> — лахша.</li>
+            <li><strong>Helva</strong> — халва.</li>
+            <li><strong>Kur'an okunur</strong> — читают Коран.</li>
+            <li><strong>Sadaka dağıtılır</strong> — раздают садака.</li>
+          </ul>
+        </div>
+
+        <div class="tradition-subblock searchable-item">
+          <h3>7.2. Национальные праздники и памятные даты</h3>
+          <ul>
+            <li><strong>Hıdırlez (Хыдырлез)</strong> — весенний праздник, отмечается 6 мая.</li>
+            <li><strong>Derviş (Дервиш)</strong> — осенний праздник урожая.</li>
+            <li><strong>Ramazan Bayramı</strong> — праздник окончания Рамадана.</li>
+            <li><strong>Kurban Bayramı</strong> — праздник жертвоприношения.</li>
+            <li><strong>18 Mayıs (18 мая)</strong> — день памяти жертв депортации крымских татар 1944 года.</li>
+          </ul>
+        </div>
+
+        <div class="tradition-subblock searchable-item">
+          <h3>7.3. Традиционная свадьба</h3>
+          <p>Основные этапы крымскотатарской свадьбы:</p>
+          <ol>
+            <li><strong>Qız isteme</strong> — сватовство.</li>
+            <li><strong>Nişan</strong> — помолвка.</li>
+            <li><strong>Qına keçesi</strong> — ночь хны.</li>
+            <li><strong>Nikâh</strong> — религиозный брачный обряд.</li>
+            <li><strong>Toy</strong> — свадебное торжество с музыкой и танцами, в том числе хайтармой.</li>
+          </ol>
+        </div>
+
+        <div class="tradition-subblock searchable-item">
+          <h3>7.4. Повседневные обычаи</h3>
+          <ul>
+            <li><strong>Misafirperverlik (гостеприимство)</strong> — гостя встречают чаем и угощениями.</li>
+            <li><strong>Yaşlılara saygı (уважение к старшим)</strong> — принято почитать старших, к старшему мужчине могут обращаться «Ага».</li>
+            <li><strong>Millî müzik ve danslar (национальная музыка и танцы)</strong> — важная часть культуры. Один из самых известных танцев — хайтарма (Haytarma).</li>
+          </ul>
+        </div>
+
+        <h3 style="margin: 20px 0 12px; font-size: 1.12rem; color: var(--primary);">7.5. Вопросы для подготовки</h3>
+        <div id="sec7QuestionsContainer"></div>
+
+        <div class="important-note searchable-item" style="margin-top: 16px; margin-bottom: 0;">
+          <strong>Дополнительно:</strong> <strong>Kığaşa (Къыгъаша)</strong> — блюдо, описание и рецепт которого необходимо уточнить у старших или носителей традиционной кухни.
+        </div>
+
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. РАЗДЕЛ 8: ДОПОЛНИТЕЛЬНЫЕ ВОПРОСЫ (62 ВОПРОСА БЕЗ ГАЛОЧЕК) -->
+    <section class="page-section" id="sec-8">
+      <div class="card">
+        <h2 class="card-title">8. Дополнительные вопросы (62 вопроса)</h2>
+        <div class="info-notice">
+          Справочный нумерованный список из 62 вопросов на русском и турецком языках (без галочек — для спокойного чтения и тренировки ответов).
+        </div>
+        <div id="sec8Container"></div>
+        <div class="back-to-toc-wrap">
+          <button class="btn-back-toc" onclick="scrollToSection('toc')">↑ Вернуться в оглавление</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. ПЛАВАЮЩАЯ КНОПКА «↑ НАВЕРХ» -->
+  <button class="floating-top-btn" id="floatingTopBtn" onclick="scrollToSection('top-hero')" title="Прокрутить в самый верх">
+    ↑ Наверх
+  </button>
+
+  <!-- МОДАЛЬНОЕ ОКНО СБРОСА ПРОГРЕССА -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <h3>Сбросить прогресс?</h3>
+      <p>Все отмеченные галочки будут сняты. Загруженные вами фотографии останутся на месте.</p>
+      <div class="modal-actions">
+        <button class="btn-header" onclick="closeResetModal()">Отмена</button>
+        <button class="btn-confirm-yes" onclick="confirmResetProgress()">Да, сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHECKS_STORAGE_KEY = 'tr_crimean_guide_checks_v4';
+    const PHOTOS_STORAGE_KEY = 'tr_crimean_guide_photos_v4';
+
+    // Векторные иконки-заглушки для карточек (строго сверху карточек)
+    const SVG_PERSON_STUB = `
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 20c1.8-4 5-6 8-6s6.2 2 8 6"></path>
+      </svg>
+    `;
+
+    const SVG_DISH_STUB = `
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 16h18"></path>
+        <path d="M5 16a7 7 0 0 1 14 0"></path>
+        <path d="M12 6v3"></path>
+        <path d="M8 7c0 1.2 1 1.5 1 2.7"></path>
+        <path d="M16 7c0 1.2-1 1.5-1 2.7"></path>
+      </svg>
+    `;
+
+    // ==================== ДАННЫЕ ВСЕХ 8 РАЗДЕЛОВ ====================
+    const DATA = {
+      // РАЗДЕЛ 1: Личные вопросы
+      sec1: [
+        {
+          id: 's1_1',
+          tr: 'Kendinizi ve ailenizi tanıtır mısınız? Nerede doğdunuz?',
+          ru: 'Расскажите о себе и своей семье. Где вы родились?',
+          ansTr: 'Benim adım ... Kırım Tatar kökenliyim. ... şehrinde doğdum. Ailemle birlikte Türkiye’ye taşındık.',
+          ansRu: 'Перевод: Меня зовут ... Я крымскотатарского происхождения. Родился(лась) в городе ... Вместе с семьёй мы переехали в Турцию.'
+        },
+        {
+          id: 's1_2',
+          tr: 'Büyükanne ve büyükbabanız Kırım’ın hangi şehir veya köylerinden gelmektedir?',
+          ru: 'Из каких городов или сёл Крыма происходят ваши бабушка и дедушка? (Исторические и современные названия)',
+          ansTr: 'Büyükannem ve büyükbabam Kırım’ın ... (eski adı: ...) bölgesinden gelmektedir. 1944 yılında sürgün edilmişlerdir.',
+          ansRu: 'Перевод: Мои бабушка и дедушка родом из района ... (историческое название: ...) в Крыму. В 1944 году они были депортированы.'
+        },
+        {
+          id: 's1_3',
+          tr: 'Türkiye’ye neden taşındınız ve burada yaşamayı düşünüyor musunuz?',
+          ru: 'Почему вы переехали в Турцию и планируете ли здесь жить?',
+          ansTr: 'Türk kültürü ve dili bize çok yakın. Burada kendimizi güvende ve evimizde hissediyoruz. Hayatımızı Türkiye’de sürdürmek istiyoruz.',
+          ansRu: 'Перевод: Турецкая культура и язык нам очень близки. Здесь мы чувствуем себя в безопасности и как дома. Мы хотим продолжить свою жизнь в Турции.'
+        },
+        {
+          id: 's1_4',
+          tr: 'Ne iş yapıyorsunuz? Geçiminizi nasıl sağlıyorsunuz?',
+          ru: 'Чем вы занимаетесь? Как обеспечиваете свою жизнь?',
+          ansTr: 'Mesleğim ... Şu anda ... alanında çalışıyorum ve ailemin geçimini sağlıyorum.',
+          ansRu: 'Перевод: По профессии я ... Сейчас я работаю в сфере ... и обеспечиваю свою семью.'
+        },
+        {
+          id: 's1_5',
+          tr: 'Kırım Tatarca biliyor musunuz ve geleneklerinizi yaşatıyor musunuz?',
+          ru: 'Знаете ли вы крымскотатарский язык и сохраняете ли традиции?',
+          ansTr: 'Ailemizde Kırım Tatar yemeklerini pişiriyoruz, bayramlarımızı kutluyoruz ve dilimizi öğrenmeye, korumaya çalışıyoruz.',
+          ansRu: 'Перевод: В нашей семье мы готовим крымскотатарские блюда, отмечаем наши праздники и стараемся учить и сохранять наш язык.'
+        }
+      ],
+
+      // РАЗДЕЛ 2: Ключевые даты по 4 эпохам
+      sec2Eras: [
+        {
+          era: 'Ханство (до 1783)',
+          items: [
+            {
+              id: 'd_1314',
+              date: '1314',
+              ru: 'построена мечеть Узбек-хана в Эски-Кырым (Старом Крыму). Узбек-хан правил Золотой Ордой и принял ислам.',
+              tr: 'Özbek Han Camii 1314 senesi Eski Qırımda yapıldı.'
+            },
+            {
+              id: 'd_1441',
+              date: '1441',
+              ru: 'Хаджи Гирай основал Крымское ханство и стал первым ханом. Столица Бахчисарай.',
+              tr: 'Hacı Giray Qırım Hanlığını qurdı. Paytaht – Bağçasaray.'
+            },
+            {
+              id: 'd_1774',
+              date: '1774 (21 июля)',
+              ru: 'Кючук-Кайнарджийский мир. Ханство объявлено независимым от Османов, фактически попало под влияние России.',
+              tr: 'Küçük Qaynarca sülhü, 1774.'
+            },
+            {
+              id: 'd_1777',
+              date: '1777',
+              ru: 'Россия посадила на трон Шагин-Гирея, последнего хана.',
+              tr: ''
+            },
+            {
+              id: 'd_1783',
+              date: '1783 (8 апреля)',
+              ru: 'Россия аннексировала Крым, началась массовая эмиграция в Османскую империю.',
+              tr: '1783 senesi Rusiye Qırımnı ilhaq etti.'
+            }
+          ]
+        },
+        {
+          era: 'Под властью России (1783-1917)',
+          items: [
+            {
+              id: 'd_1853',
+              date: '1853-1856',
+              ru: 'Крымская война, новая волна эмиграции в Турцию.',
+              tr: ''
+            },
+            {
+              id: 'd_1883',
+              date: '1883',
+              ru: 'Исмаил Гаспринский начал издавать газету «Терджиман» (Tercüman).',
+              tr: 'İsmail Gaspıralı «Tercüman» gazetasını çıqarmağa başladı.'
+            }
+          ]
+        },
+        {
+          era: 'XX век',
+          items: [
+            {
+              id: 'd_1917',
+              date: '1917 (30 ноября – 9 декабря)',
+              ru: 'первый Курултай в Бахчисарае, провозглашена Крымская Народная Республика, председатель Номан Челебиджихан.',
+              tr: 'Birinci Qurultay, 1917 – Qırım Halq Cumhuriyeti qurıldı.'
+            },
+            {
+              id: 'd_1944',
+              date: '1944 (18 мая)',
+              ru: 'депортация, осуществил НКВД по приказу Сталина. День памяти.',
+              tr: 'Sürgün 1944 senesi mayısnıñ 18-inde yapıldı.'
+            },
+            {
+              id: 'd_1967',
+              date: '1967 (5 сентября)',
+              ru: 'указ снял обвинение в «измене», но не дал права вернуться в Крым.',
+              tr: ''
+            },
+            {
+              id: 'd_1989',
+              date: '1989 (14 ноября)',
+              ru: 'Верховный Совет СССР признал депортацию преступной, началось массовое возвращение.',
+              tr: ''
+            }
+          ]
+        },
+        {
+          era: 'Возвращение и новое время',
+          items: [
+            {
+              id: 'd_1991_02',
+              date: '1991 (12 февраля)',
+              ru: 'восстановлена Крымская автономия (Крымская АССР).',
+              tr: 'Qırım muhtariyeti 12 fevral 1991 senesi yañıdan tiklendi.'
+            },
+            {
+              id: 'd_1991_06',
+              date: '1991 (26-30 июня)',
+              ru: 'второй Курултай в Симферополе, создан Меджлис, председатель Мустафа Джемилев.',
+              tr: 'Ekinci Qurultay, 1991 – Milliy Meclis quruldı.'
+            },
+            {
+              id: 'd_2016',
+              date: '2016 (май)',
+              ru: 'Джамала победила на «Евровидении» с песней «1944».',
+              tr: ''
+            }
+          ]
+        }
+      ],
+
+      // РАЗДЕЛ 3: 14 известных личностей (фото строго сверху)
+      sec3: [
+        {
+          id: 'p_1',
+          name: 'Хаджи I Гирай (Hacı I Giray)',
+          role: 'Основатель и первый хан Крымского ханства (1441)',
+          ansTr: 'Kırım Hanlığı’nın kurucusu ve ilk Kırım hanıdır. Giray hanedanının atasıdır.',
+          ansRu: 'Перевод: Основатель Крымского ханства и первый крымский хан, родоначальник династии Гиреев.'
+        },
+        {
+          id: 'p_2',
+          name: 'Менгли I Гирай (Mengli I Giray)',
+          role: 'Крымский хан, основатель Зынджирлы медресе (1500)',
+          ansTr: 'Bahçesaray’daki tarihi Zıncırlı Medrese’yi kuran ve devlet yapısını güçlendiren Kırım hanıdır.',
+          ansRu: 'Перевод: Крымский хан, основавший историческое Зынджирлы медресе в Бахчисарае и укрепивший государственность.'
+        },
+        {
+          id: 'p_3',
+          name: 'Хаджи Селим Гирай (Hacı Selim Giray)',
+          role: 'Выдающийся крымский хан, полководец и поэт (XVII век)',
+          ansTr: 'Dört kez Kırım hanı olmuş, hem Osmanlı hem Kırım tarihinde büyük saygı gören devlet adamı, komutan ve şairdir.',
+          ansRu: 'Перевод: Четырежды занимавший престол крымский хан, государственный деятель, полководец и поэт, пользовавшийся огромным уважением.'
+        },
+        {
+          id: 'p_4',
+          name: 'Шагин Гирай (Şahin Giray)',
+          role: 'Последний крымский хан (до 1783 года)',
+          ansTr: 'Kırım Hanlığı’nın son hanıdır. 1777 yılında tahta çıkmış, 1783’te Kırım’ın ilhakıyla hanlık sona ermiştir.',
+          ansRu: 'Перевод: Последний крымский хан. Вступил на престол в 1777 году, а в 1783 году после аннексии Крыма ханство прекратило существование.'
+        },
+        {
+          id: 'p_5',
+          name: 'Исмаил Гаспринский (İsmail Gaspıralı)',
+          role: 'Великий просветитель, издатель газеты «Терджиман» (1851–1914)',
+          ansTr: 'Büyük Kırım Tatar düşünürü, eğitimcisi ve yayıncısıdır. 1883’te «Tercüman» gazetesini çıkarmış, «Dilde, fikirde, işte birlik» ilkesini savunmuştur.',
+          ansRu: 'Перевод: Великий крымскотатарский мыслитель, педагог и издатель. В 1883 году начал выпускать газету «Терджиман», автор девиза «Единство в языке, мыслях и делах».'
+        },
+        {
+          id: 'p_6',
+          name: 'Номан Челебиджихан (Noman Çelebicihan)',
+          role: 'Глава Крымской Народной Республики, автор гимна (1885–1918)',
+          ansTr: '1917’de ilan edilen Kırım Halk Cumhuriyeti’nin ilk başkanı, müftü ve millî marşımız «Ant Etkenmen»in şairidir.',
+          ansRu: 'Перевод: Первый председатель Крымской Народной Республики (1917), муфтий и автор нашего национального гимна «Ant Etkenmen».'
+        },
+        {
+          id: 'p_7',
+          name: 'Джафер Сейдамет (Cafer Seydamet Kırımer)',
+          role: 'Государственный деятель, соратник Н. Челебиджихана (1889–1960)',
+          ansTr: 'Kırım Halk Cumhuriyeti’nin önde gelen devlet adamlarından ve Kırım Tatar millî hareketinin liderlerindendir.',
+          ansRu: 'Перевод: Видный государственный деятель Крымской Народной Республики и один из лидеров крымскотатарского национального движения.'
+        },
+        {
+          id: 'p_8',
+          name: 'Шефика Гаспринская (Şefika Gaspıralı)',
+          role: 'Первая крымскотатарская женщина-публицист и общественный деятель (1886–1975)',
+          ansTr: 'İsmail Gaspıralı’nın kızıdır. İlk Kırım Tatar kadın yazar ve yayıncılardandır; «Alem-i Nisvan» dergisini yönetmiştir.',
+          ansRu: 'Перевод: Дочь Исмаила Гаспринского. Одна из первых крымскотатарских женщин-писательниц и публицистов, редактировала журнал «Алеми Нисван».'
+        },
+        {
+          id: 'p_9',
+          name: 'Амет-Хан Султан (Ahmet Han Sultan)',
+          role: 'Легендарный военный лётчик-испытатель, дважды Герой (1920–1971)',
+          ansTr: 'Efsanevi Kırım Tatar savaş ve test pilotudur. İki kez kahramanlık madalyası almış millî gururumuzdur.',
+          ansRu: 'Перевод: Легендарный крымскотатарский военный лётчик и лётчик-испытатель, дважды удостоенный звания Героя, наша национальная гордость.'
+        },
+        {
+          id: 'p_10',
+          name: 'Мустафа Джемилев (Mustafa Abdülcemil Kırımoğlu)',
+          role: 'Лидер крымскотатарского национального движения (род. 1943)',
+          ansTr: 'Kırım Tatar millî hareketinin lideri ve Kırım Tatar Millî Meclisi’nin ilk başkanıdır.',
+          ansRu: 'Перевод: Лидер крымскотатарского национального движения и первый председатель Меджлиса крымскотатарского народа.'
+        },
+        {
+          id: 'p_11',
+          name: 'Дженгиз Дагджи (Cengiz Dağcı)',
+          role: 'Классик крымскотатарской литературы (1919–2011)',
+          ansTr: 'Kırım Tatar edebiyatının en önemli romancılarındandır. Sürgünü ve savaş yıllarını anlatan «Korkunç Yıllar» romanının yazarıdır.',
+          ansRu: 'Перевод: Один из важнейших романистов крымскотатарской литературы, автор романа «Ужасные годы» о войне и трагедии народа.'
+        },
+        {
+          id: 'p_12',
+          name: 'Бекир Чобан-заде (Bekir Çobanzade)',
+          role: 'Выдающийся поэт, учёный-тюрколог (1893–1937)',
+          ansTr: 'Büyük Kırım Tatar şairi ve dünyaca ünlü Türkologdur.',
+          ansRu: 'Перевод: Великий крымскотатарский поэт и всемирно известный учёный-тюрколог.'
+        },
+        {
+          id: 'p_13',
+          name: 'Сабрие Эреджепова (Sabriye Erecepova)',
+          role: 'Легендарная певица, солистка ансамбля «Хайтарма» (1912–1977)',
+          ansTr: 'Unutulmaz Kırım Tatar ses sanatçısıdır. Halk şarkılarını yaşatmıştır.',
+          ansRu: 'Перевод: Незабываемая крымскотатарская певица, сохранившая и прославившая народные песни.'
+        },
+        {
+          id: 'p_14',
+          name: 'Джамала (Camala / Susana Cemaleddinova)',
+          role: 'Певица, победительница «Евровидения-2016» (род. 1983)',
+          ansTr: 'Kırım Tatar kökenli sanatçıdır. 2016 Eurovision Şarkı Yarışması’nı 1944 sürgününü anlatan «1944» şarkısıyla kazanmıştır.',
+          ansRu: 'Перевод: Певица крымскотатарского происхождения. Победила на конкурсе «Евровидение-2016» с песней «1944» о депортации.'
+        }
+      ],
+
+      // РАЗДЕЛ 4: Организации, события и символы
+      sec4: [
+        {
+          id: 's4_kurultay',
+          tr: 'Курултай (Qurultay)',
+          ansTr: 'Qurultay – Qırım Tatar halqınıñ ulu cıyını.',
+          ansRu: 'Народное собрание крымских татар. Первый: 30 ноября – 9 декабря 1917 года в Бахчисарае, провозглашена Крымская Народная Республика, председатель Номан Челебиджихан. Второй: 26-30 июня 1991 года в Симферополе, созданы органы самоуправления.'
+        },
+        {
+          id: 's4_meclis',
+          tr: 'Меджлис крымскотатарского народа (Qırım Tatar Milliy Meclisi)',
+          ansTr: 'Qırım Tatar Milliy Meclisi 1991 senesi quruldı.',
+          ansRu: 'Высший представительный и исполнительный орган, основан в 1991 году. Запрещён российскими властями в 2016 году.'
+        },
+        {
+          id: 's4_firqa',
+          tr: 'Милли Фирка (Milliy Fırqa)',
+          ansTr: 'Numan Çelebicihan quruğan Qırım Tatar siyasiy fırqası.',
+          ansRu: 'Политическая партия Номана Челебиджихана, распущена после его смерти в 1918 году.'
+        },
+        {
+          id: 's4_medrese',
+          tr: 'Зынджирлы медресе (Zıncırlı medrese)',
+          ansTr: 'Bahçesaray’da, Kırım Hanı Mengli Giray tarafından 1500 yılında kurulan medresedir. İsmail Gaspıralı burada ders vermiştir.',
+          ansRu: 'Медресе в Бахчисарае, основанное ханом Менгли Гиреем. Там преподавал Исмаил Гаспринский.'
+        },
+        {
+          id: 's4_tamga',
+          tr: 'Тарак тамга (Taraq tamğa)',
+          ansTr: 'Giray sülâlesiniñ devlet alâmeti.',
+          ansRu: 'Родовой знак династии Гиреев, государственный символ Крымского ханства. Изображён на флаге крымских татар (День флага 26 июня).'
+        },
+        {
+          id: 's4_haytarma',
+          tr: 'Хайтарма (Qaytarma)',
+          ansTr: 'Qırım Tatarlarınıñ milliy oyunı.',
+          ansRu: 'Народный танец и название ансамбля. Слово означает «возвращение».'
+        },
+        {
+          id: 's4_capital',
+          tr: 'Столица ханства: Бахчисарай (Bağçasaray)',
+          ansTr: 'Kırım Hanlığı’nın başkenti Bahçesaray’dır.',
+          ansRu: 'Историческая столица Крымского ханства.'
+        },
+        {
+          id: 's4_autonomy',
+          tr: 'Автономия',
+          ansTr: 'Qırım muhtariyeti 1917’de ilân etilgen, 1991’de tiklengen.',
+          ansRu: 'Провозглашена Курултаем в 1917 году (Н. Челебиджихан), восстановлена 12 февраля 1991 года.'
+        },
+        {
+          id: 's4_18may',
+          tr: '18 мая (18 Mayıs)',
+          ansTr: '18 Mayıs 1944 Kırım Tatar sürgünü kurbanlarını anma günü.',
+          ansRu: 'День памяти жертв депортации 1944 года, день траура.'
+        }
+      ],
+
+      // РАЗДЕЛ 5: Культура и язык
+      sec5: [
+        {
+          id: 's5_dialects',
+          tr: 'Крымскотатарский язык и 3 диалекта (Lehçeler)',
+          ru: 'К какой языковой семье относится и какие существуют диалекты?',
+          ansTr: 'Kırım Tatarca Türk dil ailesine aittir. Üç ana ağzı vardır: Çöl (Step), Orta Yolak ve Yalıboyu (Güney sahil) ağzı.',
+          ansRu: 'Перевод: Крымскотатарский язык относится к тюркской семье. Есть 3 основных диалекта: степной (Чёль), средний (Орта-Йолак) и южнобережный (Ялыбойлу).'
+        },
+        {
+          id: 's5_relatives',
+          tr: 'Названия родственников (Akrabalık adları)',
+          ru: 'Как называют членов семьи на крымскотатарском языке?',
+          customHtml: `
+            <div class="answer-block" onclick="revealSingleAnswer(this)">
+              <ul class="mini-list">
+                <li><strong>Ana / Anne</strong> — мама</li>
+                <li><strong>Baba</strong> — папа</li>
+                <li><strong>Bita / Kata / Qartana</strong> — бабушка («бита» чаще в степном/среднем, «ката» — в южнобережном диалекте)</li>
+                <li><strong>Qartbaba</strong> — дедушка</li>
+                <li><strong>Ağa</strong> — старший брат, уважительное обращение к старшему мужчине</li>
+                <li><strong>Tize</strong> — тётя (по матери) • <strong>Ala</strong> — тётя (по отцу)</li>
+                <li><strong>Dayı</strong> — дядя (по матери) • <strong>Amca</strong> — дядя (по отцу)</li>
+                <li><strong>Qız qardaş</strong> — сестра • <strong>Oğlan qardaş</strong> — брат</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: 's5_phrases',
+          tr: 'Базовые фразы приветствия и вежливости',
+          ru: 'Основные выражения для общения',
+          customHtml: `
+            <div class="answer-block" onclick="revealSingleAnswer(this)">
+              <ul class="mini-list">
+                <li><strong>Selâm aleyküm / Meraba</strong> — Здравствуйте</li>
+                <li><strong>Hoş keldiñiz!</strong> — Добро пожаловать!</li>
+                <li><strong>Sağ oluñız / Çoq sağ oluñız</strong> — Спасибо / Большое спасибо</li>
+                <li><strong>Nasılıñız? / İşleriñiz nasıl?</strong> — Как ваши дела?</li>
+                <li><strong>Allaha ısmarladıq / Sağlıqnen qalıñız</strong> — До свидания</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: 's5_anthem',
+          tr: 'Национальный гимн «Ant Etkenmen» («Я поклялся»)',
+          ru: 'Автор слов Номан Челебиджихан (1917). Первые строки:',
+          customHtml: `
+            <div class="answer-block" onclick="revealSingleAnswer(this)">
+              <div class="poem-box">Ant etkenmen tatarlarnıñ yarasını sarmağa,
+Nasıl bolsun bu zavallı qardaşlarım çürüsin?
+Onlar içün ökünmesem, qayğırmasam, yaşasam,
+Yüregimde qara qanlar qaynamasın, qurusın!</div>
+              <div class="answer-ru">Перевод: Я поклялся залечить раны крымских татар, разве можно, чтобы мои несчастные братья погибали? Если я не буду скорбеть и заботиться о них, пусть чёрная кровь в моём сердце не кипит, а высохнет!</div>
+            </div>
+          `
+        },
+        {
+          id: 's5_chyn',
+          tr: 'Устное народное творчество: «Чын» (Çın)',
+          ru: 'Что такое «чын» в крымскотатарской традиции?',
+          ansTr: 'Çın – Kırım Tatar halk edebiyatında doğaçlama söylenen dörtlüklerdir. Genellikle gençler arasında atışma şeklinde söylenir.',
+          ansRu: 'Перевод: Чын — это традиционные импровизированные четверостишия-частушки в устном творчестве крымских татар, часто исполняемые как песенное состязание.'
+        },
+        {
+          id: 's5_clothes',
+          tr: 'Традиционная одежда: «Салта-Марка», фес и марама',
+          ru: 'Элементы национального костюма крымских татар',
+          customHtml: `
+            <div class="answer-block" onclick="revealSingleAnswer(this)">
+              <ul class="mini-list">
+                <li><strong>Salta Marka (Салта-Марка)</strong> — короткая бархатная или суконная женская безрукавка/жакет поверх платья, украшенная золотым шитьём.</li>
+                <li><strong>Fes (Фес)</strong> — традиционная женская шапочка, украшенная монетами и вышивкой.</li>
+                <li><strong>Marama / Yavluq (Марама / Явлукъ)</strong> — длинное тонкое женское покрывало с вышивкой, набрасываемое поверх феса.</li>
+                <li><strong>Qalpaq (Калпак)</strong> — традиционный мужской головной убор из каракуля.</li>
+              </ul>
+            </div>
+          `
+        },
+        {
+          id: 's5_cities',
+          tr: 'Исторические крымскотатарские названия городов Крыма',
+          ru: 'Как называются города Крыма по-крымскотатарски?',
+          customHtml: `
+            <div class="answer-block" onclick="revealSingleAnswer(this)">
+              <div class="tags-list">
+                <span class="name-tag">Симферополь — Aqmescit (Акмесджит)</span>
+                <span class="name-tag">Бахчисарай — Bağçasaray (Багъчасарай)</span>
+                <span class="name-tag">Евпатория — Kezlev (Кезлев)</span>
+                <span class="name-tag">Феодосия — Kefe (Кефе)</span>
+                <span class="name-tag">Старый Крым — Eski Qırım (Эски Къырым)</span>
+                <span class="name-tag">Судак — Sudaq (Судакъ)</span>
+                <span class="name-tag">Ялта — Yalta (Ялта)</span>
+                <span class="name-tag">Алушта — Aluşta (Алушта)</span>
+                <span class="name-tag">Керчь — Keriç (Керич)</span>
+                <span class="name-tag">Севастополь — Aqyar (Акъяр)</span>
+              </div>
+            </div>
+          `
+        }
+      ],
+
+      // РАЗДЕЛ 6: 12 национальных блюд (фото строго сверху)
+      sec6: [
+        {
+          id: 'c_1',
+          name: 'Чебурек (Çiberek)',
+          ansTr: 'İnce açılmış hamurun içine çiğ kıyma ve soğan konularak bol yağda kızartılan meşhur Kırım Tatar böreğidir.',
+          ansRu: 'Перевод: Знаменитый крымскотатарский пирожок из тонкого теста с начинкой из сырого мясного фарша и лука, обжаренный в масле.'
+        },
+        {
+          id: 'c_2',
+          name: 'Янтык (Yantıq)',
+          ansTr: 'Çiberek gibi hazırlanır ancak yağda kızartılmaz, kuru sac veya tavada pişirilir ve piştikten sonra tereyağı sürülür.',
+          ansRu: 'Перевод: Готовится как чебурек, но жарится на сухой сковороде без масла, а после приготовления смазывается сливочным маслом.'
+        },
+        {
+          id: 'c_3',
+          name: 'Сарма / Долма (Sarma / Dolma)',
+          ansTr: 'Sarma üzüm yaprağına sarılmış kıymalı harçtır; dolma ise içi doldurulmuş biber veya sebzedir. Genellikle kaymak ile servis edilir.',
+          ansRu: 'Перевод: Сарма — фарш, завёрнутый в виноградные листья; долма — фаршированные перцы или овощи. Обычно подаются с каймаком.'
+        },
+        {
+          id: 'c_4',
+          name: 'Къубете (Qubete)',
+          ansTr: 'Et, patates ve soğanla hazırlanan, üstü ve altı hamurla kapatılan geleneksel bayram böreğidir.',
+          ansRu: 'Перевод: Традиционный праздничный закрытый пирог с мясом, картофелем и луком.'
+        },
+        {
+          id: 'c_5',
+          name: 'Лахша / Лахша аш (Lahşa aş)',
+          ansTr: 'El yapımı ince erişte (lahşa) ile et suyunda pişirilen geleneksel çorbadır. Özellikle anma günlerinde ikram edilir.',
+          ansRu: 'Перевод: Традиционный суп на мясном бульоне с тонкой домашней лапшой (лахша). Особенно часто подаётся на поминках.'
+        },
+        {
+          id: 'c_6',
+          name: 'Бурьма / Фулту (Burma / Fultu)',
+          ansTr: 'İnce hamurun içine balkabağı veya etli harç konularak rulo şeklinde sarılıp fırında pişirilen börektir.',
+          ansRu: 'Перевод: Рулет из тонкого вытяжного теста с тыквой или мясом, запечённый в духовке.'
+        },
+        {
+          id: 'c_7',
+          name: 'Пахлава (Baqlava)',
+          ansTr: 'Çok ince kat kat açılmış hamur, ceviz ve şerbetle hazırlanan geleneksel bayram tatlısıdır.',
+          ansRu: 'Перевод: Традиционная праздничная сладость из тончайших слоёв теста, грецких орехов и медового сиропа.'
+        },
+        {
+          id: 'c_8',
+          name: 'Къатлама (Qatlama)',
+          ansTr: 'Kat kat yağlanarak sarılan ve tavada veya fırında pişirilen geleneksel hamur işidir.',
+          ansRu: 'Перевод: Традиционная слоёная лепёшка, смазанная маслом и обжаренная на сковороде или запечённая.'
+        },
+        {
+          id: 'c_9',
+          name: 'Татараш (Tataraş / Ufaq aş)',
+          ansTr: 'Et suyunda pişirilen çok küçük mantılardan oluşan meşhur Kırım Tatar yemeğidir. Yoğurt veya sarımsaklı sosla yenir.',
+          ansRu: 'Перевод: Знаменитое крымскотатарское блюдо из крошечных пельменей, сваренных в мясном бульоне. Подаётся с кислым молоком или чесночным соусом.'
+        },
+        {
+          id: 'c_10',
+          name: 'Халва (Helva)',
+          ansTr: 'Un, tereyağı ve şekerle kavrularak hazırlanan, bayramlarda ve anma günlerinde dağıtılan geleneksel tatlıdır.',
+          ansRu: 'Перевод: Традиционная мучная сладость на сливочном масле, которую готовят и раздают на праздники и поминки.'
+        },
+        {
+          id: 'c_11',
+          name: 'Къыгъаша (Kığaşa)',
+          ansTr: 'Geleneksel bir Kırım Tatar yemeğidir (tarifi ve yapılışı aile büyüklerinden öğrenilerek anlatılmalıdır).',
+          ansRu: 'Перевод: Традиционное крымскотатарское блюдо (описание и рецепт необходимо уточнить у старших или носителей традиционной кухни).'
+        },
+        {
+          id: 'c_12',
+          name: 'Крымский кофе / чай (Qırım qavesi / çayı)',
+          ansTr: 'Kırım Tatar misafirperverliğinin sembolüdür. Kahve cezvede pişirilir, yanında tatlı veya kurabiye ile ikram edilir.',
+          ansRu: 'Перевод: Символ крымскотатарского гостеприимства. Кофе варят в джезве и подают гостям со сладостями или печеньем.'
+        }
+      ],
+
+      // РАЗДЕЛ 7.5: Вопросы для подготовки по традициям
+      sec7Questions: [
+        {
+          id: 't7_1',
+          tr: 'Hıdırlez ne zaman kutlanır?',
+          ru: 'Когда отмечают Хыдырлез?',
+          ansTr: 'Hıdırlez bahar bayramıdır ve her yıl 6 Mayıs tarihinde kutlanır.',
+          ansRu: 'Перевод: Хыдырлез — весенний праздник, который отмечается ежегодно 6 мая.'
+        },
+        {
+          id: 't7_2',
+          tr: 'Kırım Tatarlarının geleneksel düğün törenleri nelerdir?',
+          ru: 'Какие свадебные обряды есть у крымских татар?',
+          ansTr: 'Qız isteme (kız isteme), Nişan, Qına keçesi (kına gecesi), Nikâh ve Toy (düğün) aşamalarından oluşur.',
+          ansRu: 'Перевод: Свадьба включает этапы: сватовство (Qız isteme), помолвку (Nişan), ночь хны (Qına keçesi), религиозный обряд (Nikâh) и свадебное торжество (Toy).'
+        },
+        {
+          id: 't7_3',
+          tr: 'Kırım Tatarlarında misafir nasıl karşılanır?',
+          ru: 'Как принято встречать гостей у крымских татар?',
+          ansTr: 'Misafir büyük saygı ve güler yüzle karşılanır, hemen çay veya kahve ve geleneksel ikramlar sunulur.',
+          ansRu: 'Перевод: Гостя встречают с большим уважением и радушием, сразу подают чай или кофе и традиционные угощения.'
+        },
+        {
+          id: 't7_4',
+          tr: 'Kırım Tatar kültüründe hangi dans meşhurdur?',
+          ru: 'Какой танец известен в крымскотатарской культуре?',
+          ansTr: 'En meşhur millî dansımız «Haytarma»dır (Qaytarma). Kelime anlamı «dönüş» demektir.',
+          ansRu: 'Перевод: Наш самый известный национальный танец — «Хайтарма» (Qaytarma). В переводе это слово означает «возвращение».'
+        }
+      ],
+
+      // РАЗДЕЛ 8: Все 62 дополнительных вопроса БЕЗ галочек
+      sec8: [
+        { num: 1, ru: 'Кто и когда основал Крымское ханство и кто был его первым ханом?', tr: 'Kırım Hanlığı’nı kim ve ne zaman kurdu ve ilk hanı kimdi?' },
+        { num: 2, ru: 'Кто и когда восстановил Крымскую автономию?', tr: 'Kırım özerkliğini kim ve ne zaman yeniden kurdu?' },
+        { num: 3, ru: 'Где находится мечеть Узбек-хана (Узбек-хан Джамии), кто такой Узбек-хан и что означает название мечети?', tr: 'Özbek Han Camii nerede bulunmaktadır, Özbek Han kimdir ve caminin adı ne anlama gelmektedir?' },
+        { num: 4, ru: 'Кто такой Хаджи Селим Гирай и какую роль он сыграл в истории Крымского ханства?', tr: 'Hacı Selim Giray kimdir ve Kırım Hanlığı tarihinde nasıl bir rol oynamıştır?' },
+        { num: 5, ru: 'Когда произошла депортация крымских татар, кто её осуществил и почему 18 мая имеет особое значение для крымских татар?', tr: 'Kırım Tatarlarının sürgünü ne zaman gerçekleşti, kim tarafından gerçekleştirildi ve 18 Mayıs Kırım Tatarları için neden özel bir anlam taşımaktadır?' },
+        { num: 6, ru: 'Кто была первой крымскотатарской женщиной-писательницей?', tr: 'İlk Kırım Tatar kadın yazar kimdir?' },
+        { num: 7, ru: 'Что такое «Салта-Марка» и в какой традиционной одежде она использовалась?', tr: '“Salta Marka” nedir ve geleneksel kıyafetin hangi bölümünde kullanılırdı?' },
+        { num: 8, ru: 'Кто написал текст гимна крымских татар «Ant Etkenmen» и какие слова гимна вы знаете?', tr: 'Kırım Tatarlarının “Ant Etkenmen” adlı millî marşının sözlerini kim yazmıştır ve marştan hangi sözleri biliyorsunuz?' },
+        { num: 9, ru: 'Что означают слова «бита» и «ката» и в каких крымскотатарских диалектах они употребляются?', tr: '“Bita” ve “kata” kelimeleri ne anlama gelir ve Kırım Tatarcasının hangi ağızlarında kullanılır?' },
+        { num: 10, ru: 'Кто такой Дженгиз Дагджи и какую роль он занимает в крымскотатарской литературе и истории?', tr: 'Cengiz Dağcı kimdir ve Kırım Tatar edebiyatı ve tarihinde nasıl bir yere sahiptir?' },
+        { num: 11, ru: 'Кто такой Энвер-паша и какую роль он сыграл в истории?', tr: 'Enver Paşa kimdir ve tarihte nasıl bir rol oynamıştır?' },
+        { num: 12, ru: 'В каких городах и сёлах Крыма сегодня проживают крымские татары?', tr: 'Günümüzde Kırım Tatarları Kırım’ın hangi şehir ve köylerinde yaşamaktadır?' },
+        { num: 13, ru: 'Из каких городов или сёл Крыма происходят ваши бабушка и дедушка? Как называются эти населённые пункты сейчас и какие у них исторические крымскотатарские названия?', tr: 'Büyükanne ve büyükbabanız Kırım’ın hangi şehir veya köylerinden gelmektedir? Bu yerleşim yerlerinin günümüzdeki adları nelerdir ve tarihî Kırım Tatarca adları nedir?' },
+        { num: 14, ru: 'Какие города и населённые пункты Крыма имеют исторические крымскотатарские названия?', tr: 'Kırım’ın hangi şehir ve yerleşim yerlerinin tarihî Kırım Tatarca adları vardır?' },
+        { num: 15, ru: 'Какие традиционные крымскотатарские мужские и женские имена вы знаете? Какие имена можно дать детям?', tr: 'Hangi geleneksel Kırım Tatar erkek ve kadın isimlerini biliyorsunuz? Çocuklara hangi isimler verilebilir?' },
+        { num: 16, ru: 'Какие основные крымскотатарские слова и выражения вы знаете и как они переводятся?', tr: 'Hangi temel Kırım Tatarca kelime ve ifadeleri biliyorsunuz ve bunların Türkçe anlamları nelerdir?' },
+        { num: 17, ru: 'Что означает слово «лахша», что такое «лахша аш» и в каких случаях его подают?', tr: '“Lahşa” kelimesi ne anlama gelir, “lahşa aş” nedir ve hangi durumlarda ikram edilir?' },
+        { num: 18, ru: 'Какие блюда крымскотатарской кухни вы знаете и какие из них характерны именно для крымских татар?', tr: 'Kırım Tatar mutfağına ait hangi yemekleri biliyorsunuz ve bunlardan hangileri özellikle Kırım Tatarlarına özgüdür?' },
+        { num: 19, ru: 'Какие блюда традиционно готовят крымские татары на поминки и какие существуют поминальные традиции?', tr: 'Kırım Tatarları anma ve taziye günlerinde geleneksel olarak hangi yemekleri hazırlar ve hangi anma gelenekleri vardır?' },
+        { num: 20, ru: 'Что такое «чын» и какую роль он играет в крымскотатарской устной традиции?', tr: '“Çın” nedir ve Kırım Tatarlarının sözlü geleneğinde nasıl bir rol oynar?' },
+        { num: 21, ru: 'Какие основные традиции и обычаи крымских татар вы знаете?', tr: 'Kırım Tatarlarının hangi temel gelenek ve göreneklerini biliyorsunuz?' },
+        { num: 22, ru: 'Считаете ли вы себя турком? Почему? Можно ли одновременно быть крымской татаркой и турчанкой?', tr: 'Kendinizi Türk olarak görüyor musunuz? Neden? Aynı anda hem Kırım Tatarı hem de Türk olmak mümkün müdür?' },
+        { num: 23, ru: 'Чем отличается крымскотатарская национальная идентичность от турецкой?', tr: 'Kırım Tatar millî kimliği ile Türk millî kimliği arasındaki fark nedir?' },
+        { num: 24, ru: 'Схожи ли крымскотатарская и турецкая культуры? В чём их сходство и различие — в языке, музыке, песнях, танцах, кухне, традициях и обычаях?', tr: 'Kırım Tatar ve Türk kültürleri birbirine benzer mi? Dil, müzik, şarkılar, danslar, mutfak, gelenek ve görenekler açısından benzerlikleri ve farklılıkları nelerdir?' },
+        { num: 25, ru: 'Насколько похожи крымскотатарский и турецкий языки и чем они отличаются?', tr: 'Kırım Tatarca ile Türkçe ne kadar benzerdir ve aralarındaki farklılıklar nelerdir?' },
+        { num: 26, ru: 'Почему, несмотря на культурное сходство с другими тюркскими народами, крымские татары являются отдельным народом?', tr: 'Diğer Türk halklarıyla kültürel benzerliklerine rağmen Kırım Tatarları neden ayrı bir halktır?' },
+        { num: 27, ru: 'Что для вас лично означает быть крымской татаркой и какие элементы культуры наиболее важны для сохранения крымскотатарской идентичности?', tr: 'Sizin için Kırım Tatarı olmak ne anlama geliyor ve Kırım Tatar kimliğinin korunması açısından hangi kültürel unsurlar en önemlidir?' },
+        { num: 28, ru: 'Можно ли считать человека крымским татарином, если он не знает крымскотатарского языка? Что важнее для сохранения национальной идентичности: язык, культура, историческая память или территория?', tr: 'Kırım Tatarca bilmeyen bir kişi Kırım Tatarı olarak kabul edilebilir mi? Millî kimliğin korunması açısından hangisi daha önemlidir: dil, kültür, tarihî hafıza veya toprak?' },
+        { num: 29, ru: 'Почему важно сохранять крымскотатарскую культуру?', tr: 'Kırım Tatar kültürünü korumak neden önemlidir?' },
+        { num: 30, ru: 'Подвергались ли крымские татары историческим гонениям в России? Какие формы преследований и дискриминации существовали?', tr: 'Kırım Tatarları Rusya’da tarih boyunca baskı ve zulme maruz kaldı mı? Ne tür baskı ve ayrımcılık uygulamaları vardı?' },
+        { num: 31, ru: 'Притесняли ли вас лично в России из-за того, что вы крымская татарка? Испытывали ли вы дискриминацию или давление?', tr: 'Rusya’da Kırım Tatarı olduğunuz için şahsen baskı gördünüz mü? Ayrımcılık veya herhangi bir baskı yaşadınız mı?' },
+        { num: 32, ru: 'Были ли у вас проблемы с полицией или государственными органами из-за вашей национальности?', tr: 'Milliyetiniz nedeniyle polis veya devlet kurumlarıyla herhangi bir sorun yaşadınız mı?' },
+        { num: 33, ru: 'Как сейчас в России относятся к крымским татарам и изменилось ли это отношение за последние годы?', tr: 'Günümüzde Rusya’da Kırım Tatarlarına nasıl davranılıyor ve son yıllarda bu tutum değişti mi?' },
+        { num: 34, ru: 'Считаете ли вы, что крымские татары сегодня подвергаются дискриминации, и как вы в целом оцениваете их положение в современной России?', tr: 'Sizce Kırım Tatarları bugün ayrımcılığa maruz kalıyor mu ve genel olarak Kırım Tatarlarının günümüzde Rusya’daki durumunu nasıl değerlendiriyorsunuz?' },
+        { num: 35, ru: 'Чувствовали ли вы или ваш сын притеснение или дискриминацию по национальному признаку?', tr: 'Siz veya oğlunuz milliyetiniz nedeniyle herhangi bir baskı veya ayrımcılık yaşadınız mı?' },
+        { num: 36, ru: 'Почему, несмотря на отсутствие притеснений, вы считаете важным сохранять и развивать крымскотатарскую национальную идентичность?', tr: 'Herhangi bir baskı yaşamamış olmanıza rağmen, Kırım Tatar millî kimliğini korumanın ve geliştirmenin neden önemli olduğunu düşünüyorsunuz?' },
+        { num: 37, ru: 'Есть ли в месте, где вы живёте, достаточная возможность для изучения крымскотатарского языка?', tr: 'Yaşadığınız yerde Kırım Tatarcasını öğrenmek için yeterli imkân var mı?' },
+        { num: 38, ru: 'Есть ли в школах возможность изучать крымскотатарский язык как отдельный предмет?', tr: 'Okullarda Kırım Tatarcasını ayrı bir ders olarak öğrenme imkânı var mı?' },
+        { num: 39, ru: 'Пытались ли вы добиться того, чтобы ваш ребёнок изучал крымскотатарский язык в школе? Что из этого получилось?', tr: 'Çocuğunuzun okulda Kırım Tatarcasını öğrenmesi için başvuruda bulundunuz mu? Sonuç ne oldu?' },
+        { num: 40, ru: 'Почему ваш ребёнок не смог изучать крымскотатарский язык в школе?', tr: 'Çocuğunuz neden okulda Kırım Tatarcasını öğrenemedi?' },
+        { num: 41, ru: 'Есть ли в Крыму школы, где преподаётся крымскотатарский язык?', tr: 'Kırım’da Kırım Tatarcasının öğretildiği okullar var mı?' },
+        { num: 42, ru: 'Что делать тем детям, которые живут далеко от школ, где преподаётся крымскотатарский язык?', tr: 'Kırım Tatarcasının öğretildiği okullardan uzakta yaşayan çocuklar ne yapabilir?' },
+        { num: 43, ru: 'Как вы сами поддерживаете изучение крымскотатарского языка в семье?', tr: 'Ailenizde Kırım Tatarcasının öğrenilmesini nasıl destekliyorsunuz?' },
+        { num: 44, ru: 'Как ваш ребенок изучает крымскотатарский язык?', tr: 'Çocuğunuz Kırım Tatarcasını nasıl öğreniyor?' },
+        { num: 45, ru: 'Знаете ли вы о приложениях, онлайн-группах или других возможностях для изучения крымскотатарского языка?', tr: 'Kırım Tatarcasını öğrenmek için kullanılan uygulamalar, çevrim içi gruplar veya başka imkânlar biliyor musunuz?' },
+        { num: 46, ru: 'Как вы считаете, что необходимо сделать для того, чтобы дети могли лучше изучать крымскотатарский язык?', tr: 'Sizce çocukların Kırım Tatarcasını daha iyi öğrenebilmeleri için neler yapılması gerekir?' },
+        { num: 47, ru: 'Почему важно, чтобы крымскотатарский язык преподавался в школах?', tr: 'Kırım Tatarcasının okullarda öğretilmesi neden önemlidir?' },
+        { num: 48, ru: 'Почему вы переехали в Турцию?', tr: 'Türkiye’ye neden taşındınız?' },
+        { num: 49, ru: 'Что вы знаете об истории Крыма? Расскажите об основных исторических событиях Крыма.', tr: 'Kırım tarihi hakkında neler biliyorsunuz? Kırım’ın önemli tarihî olaylarından bahseder misiniz?' },
+        { num: 50, ru: 'В какой части Крыма проживает больше всего крымских татар?', tr: 'Kırım’ın hangi bölgesinde en fazla Kırım Tatarı yaşamaktadır?' },
+        { num: 51, ru: 'Что означает слово «ага»?', tr: '“Ağa” kelimesi ne anlama gelir?' },
+        { num: 52, ru: 'Что вы знаете о турецких традициях и обычаях?', tr: 'Türk gelenek ve görenekleri hakkında neler biliyorsunuz?' },
+        { num: 53, ru: 'Как проходит традиционная свадьба у крымских татар?', tr: 'Geleneksel Kırım Tatar düğünü nasıl yapılır?' },
+        { num: 54, ru: 'Какие традиционные крымскотатарские фамилии вы знаете?', tr: 'Hangi geleneksel Kırım Tatar soyadlarını biliyorsunuz?' },
+        { num: 55, ru: 'Что такое блюдо «Къыгъаша» (Кыгаша)?', tr: '“Kığaşa” adlı yemek nedir?' },
+        { num: 56, ru: 'Какой крымскотатарский праздник вы знаете, о котором мы ещё не говорили? Расскажите о нём.', tr: 'Daha önce bahsetmediğimiz hangi Kırım Tatar bayramını biliyorsunuz? Bu bayram hakkında bilgi verir misiniz?' },
+        { num: 57, ru: 'Переведите названия нескольких городов и населённых пунктов Крыма на их исторические крымскотатарские названия.', tr: 'Kırım’daki bazı şehir ve yerleşim yerlerinin günümüzde kullanılan adlarını tarihî Kırım Tatarca adlarına çeviriniz.' },
+        { num: 58, ru: 'Из каких частей Крыма были депортированы ваши родственники? Как сейчас называются эти города или сёла?', tr: 'Akrabalarınız Kırım’ın hangi bölgelerinden sürgün edildi? Bu şehir veya köylerin günümüzdeki adları nelerdir?' },
+        { num: 59, ru: 'Знакомы ли вы со своими бабушками и дедушками? Кто из них был депортирован из Крыма?', tr: 'Büyükanne ve büyükbabanızı tanıyor musunuz? Hangileri Kırım’dan sürgün edilmiştir?' },
+        { num: 60, ru: 'Кто из ваших родственников сейчас проживает в Крыму?', tr: 'Akrabalarınızdan kimler şu anda Kırım’da yaşamaktadır?' },
+        { num: 61, ru: 'Почему, по вашему мнению, вам близка турецкая культура?', tr: 'Sizce Türk kültürü size neden yakın geliyor?' },
+        { num: 62, ru: 'Как на крымскотатарском языке называются родственники: сестра, брат, дядя, тётя и другие?', tr: 'Kırım Tatarcasında “kız kardeş, erkek kardeş, amca, dayı, hala, teyze” ve diğer akrabalık adları nasıl söylenir?' }
+      ]
+    };
+
+    // ==================== ХРАНЕНИЕ ГАЛОЧЕК И ФОТО В LOCALSTORAGE ====================
+    let checkedState = {};
+    let photosState = {};
+
+    try {
+      const savedChecks = localStorage.getItem(CHECKS_STORAGE_KEY);
+      if (savedChecks) checkedState = JSON.parse(savedChecks);
+    } catch (e) { checkedState = {}; }
+
+    try {
+      const savedPhotos = localStorage.getItem(PHOTOS_STORAGE_KEY);
+      if (savedPhotos) photosState = JSON.parse(savedPhotos);
+    } catch (e) { photosState = {}; }
+
+    function saveChecks() {
+      try {
+        localStorage.setItem(CHECKS_STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {}
+      updateProgress();
+    }
+
+    function savePhotos() {
+      try {
+        localStorage.setItem(PHOTOS_STORAGE_KEY, JSON.stringify(photosState));
+      } catch (e) {}
+    }
+
+    function compressImageFile(file, maxSide = 520, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = function() {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxSide || height > maxSide) {
+              if (width > height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(event, photoKey) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        const compressedDataUrl = await compressImageFile(file);
+        photosState[photoKey] = compressedDataUrl;
+        savePhotos();
+        applyPhotoToDom(photoKey, compressedDataUrl);
+      } catch (err) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          photosState[photoKey] = e.target.result;
+          savePhotos();
+          applyPhotoToDom(photoKey, e.target.result);
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function removePhoto(photoKey) {
+      delete photosState[photoKey];
+      savePhotos();
+
+      if (photoKey === 'author') {
+        const img = document.getElementById('authorPhotoImg');
+        const frame = document.getElementById('heroPhotoFrame');
+        const btn = document.getElementById('removeAuthorPhotoBtn');
+        const inp = document.getElementById('authorPhotoInput');
+        img.removeAttribute('src');
+        frame.classList.remove('has-photo');
+        btn.style.display = 'none';
+        inp.value = '';
+      } else {
+        const slot = document.getElementById(`slot_${photoKey}`);
+        const img = document.getElementById(`img_${photoKey}`);
+        const inp = document.getElementById(`file_${photoKey}`);
+        if (img) img.removeAttribute('src');
+        if (slot) slot.classList.remove('has-photo');
+        if (inp) inp.value = '';
+      }
+    }
+
+    function applyPhotoToDom(photoKey, dataUrl) {
+      if (!dataUrl) return;
+      if (photoKey === 'author') {
+        const img = document.getElementById('authorPhotoImg');
+        const frame = document.getElementById('heroPhotoFrame');
+        const btn = document.getElementById('removeAuthorPhotoBtn');
+        if (img && frame) {
+          img.src = dataUrl;
+          frame.classList.add('has-photo');
+          if (btn) btn.style.display = 'inline-block';
+        }
+      } else {
+        const slot = document.getElementById(`slot_${photoKey}`);
+        const img = document.getElementById(`img_${photoKey}`);
+        if (img && slot) {
+          img.src = dataUrl;
+          slot.classList.add('has-photo');
+        }
+      }
+    }
+
+    function restoreAllPhotos() {
+      Object.keys(photosState).forEach(key => {
+        applyPhotoToDom(key, photosState[key]);
+      });
+    }
+
+    // ==================== РЕНДЕРИНГ КАРТОЧЕК И СПИСКОВ ====================
+    function renderCheckItem(item) {
+      const isChecked = !!checkedState[item.id];
+      const titleHtml = `
+        <div class="item-heading">
+          <span class="tr-text">${item.tr}</span>
+          ${item.ru ? ` — <span class="ru-sub">${item.ru}</span>` : ''}
+        </div>
+      `;
+
+      let answerHtml = '';
+      if (item.customHtml) {
+        answerHtml = item.customHtml;
+      } else if (item.ansTr || item.ansRu) {
+        answerHtml = `
+          <div class="answer-block" onclick="revealSingleAnswer(this)">
+            ${item.ansTr ? `<div class="answer-tr">${item.ansTr}</div>` : ''}
+            ${item.ansRu ? `<div class="answer-ru">${item.ansRu}</div>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="check-item searchable-item ${isChecked ? 'checked' : ''}" data-id="${item.id}">
+          <input
+            type="checkbox"
+            class="custom-checkbox"
+            ${isChecked ? 'checked' : ''}
+            onchange="toggleItemCheck('${item.id}', this.checked)"
+            aria-label="Отметить как выученное"
+          >
+          <div class="item-body">
+            ${titleHtml}
+            ${answerHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // Карточка для разделов 3 и 6: ПЕРВЫМ ЭЛЕМЕНТОМ СТРОГО ВВЕРХУ идёт .card-top-photo (height: 190px)
+    function renderTopPhotoCard(item, type) {
+      const isChecked = !!checkedState[item.id];
+      const stubSvg = type === 'person' ? SVG_PERSON_STUB : SVG_DISH_STUB;
+      const stubText = type === 'person' ? 'Портрет деятеля' : 'Фото блюда';
+
+      return `
+        <article class="media-card searchable-item ${isChecked ? 'checked' : ''}" data-id="${item.id}">
+          <!-- 1-Й ЭЛЕМЕНТ ВНУТРИ КАРТОЧКИ (СТРОГО ВВЕРХУ, НАД ЗАГОЛОВКОМ И ТЕКСТОМ) -->
+          <div class="card-top-photo" id="slot_${item.id}">
+            <img id="img_${item.id}" alt="${item.name}">
+            <div class="card-photo-stub">
+              ${stubSvg}
+              <span class="stub-caption">${stubText}</span>
+            </div>
+            <input type="file" id="file_${item.id}" accept="image/*" style="display:none" onchange="handlePhotoUpload(event, '${item.id}')">
+            <div class="card-photo-actions">
+              <button type="button" class="btn-slot-upload" onclick="document.getElementById('file_${item.id}').click()">
+                📷 Загрузить фото
+              </button>
+              <button type="button" class="btn-slot-remove" onclick="removePhoto('${item.id}')">
+                Удалить
+              </button>
+            </div>
+          </div>
+
+          <!-- 2-Й ЭЛЕМЕНТ ВНУТРИ КАРТОЧКИ (НИЖЕ БЛОКА ФОТОГРАФИИ) -->
+          <div class="media-card-body">
+            <input
+              type="checkbox"
+              class="custom-checkbox"
+              ${isChecked ? 'checked' : ''}
+              onchange="toggleItemCheck('${item.id}', this.checked)"
+              aria-label="Отметить как выученное"
+            >
+            <div class="item-body">
+              <div class="item-heading"><span class="tr-text">${item.name}</span></div>
+              ${item.role ? `<div class="ru-sub" style="font-size: 0.88rem; margin-bottom: 6px;">${item.role}</div>` : ''}
+              <div class="answer-block" onclick="revealSingleAnswer(this)">
+                <div class="answer-tr">${item.ansTr}</div>
+                <div class="answer-ru">${item.ansRu}</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      // Раздел 1
+      document.getElementById('sec1Container').innerHTML =
+        DATA.sec1.map(renderCheckItem).join('');
+
+      // Раздел 2 (Ключевые даты по 4 эпохам)
+      document.getElementById('sec2Container').innerHTML =
+        DATA.sec2Eras.map(group => `
+          <div class="era-group">
+            <div class="era-title">${group.era}</div>
+            <div class="timeline-list">
+              ${group.items.map(d => {
+                const isChecked = !!checkedState[d.id];
+                return `
+                  <div class="timeline-item searchable-item ${isChecked ? 'checked' : ''}" data-id="${d.id}">
+                    <input
+                      type="checkbox"
+                      class="custom-checkbox"
+                      ${isChecked ? 'checked' : ''}
+                      onchange="toggleItemCheck('${d.id}', this.checked)"
+                      aria-label="Отметить дату"
+                    >
+                    <div class="item-body">
+                      <span class="date-badge">${d.date}</span>
+                      <div>${d.ru}</div>
+                      ${d.tr ? `<div class="date-tr">${d.tr}</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+
+      // Раздел 3 (Известные личности — фото строго сверху)
+      document.getElementById('sec3Container').innerHTML =
+        DATA.sec3.map(p => renderTopPhotoCard(p, 'person')).join('');
+
+      // Раздел 4
+      document.getElementById('sec4Container').innerHTML =
+        DATA.sec4.map(renderCheckItem).join('');
+
+      // Раздел 5
+      document.getElementById('sec5Container').innerHTML =
+        DATA.sec5.map(renderCheckItem).join('');
+
+      // Раздел 6 (Кухня — фото строго сверху)
+      document.getElementById('sec6Container').innerHTML =
+        DATA.sec6.map(c => renderTopPhotoCard(c, 'dish')).join('');
+
+      // Раздел 7.5
+      document.getElementById('sec7QuestionsContainer').innerHTML =
+        DATA.sec7Questions.map(renderCheckItem).join('');
+
+      // Раздел 8 (62 вопроса без галочек)
+      document.getElementById('sec8Container').innerHTML =
+        DATA.sec8.map(q => `
+          <div class="extra-q-card searchable-item">
+            <div class="extra-q-num">${q.num}</div>
+            <div class="extra-q-content">
+              <div class="extra-q-ru">${q.ru}</div>
+              <div class="extra-q-tr">${q.tr}</div>
+            </div>
+          </div>
+        `).join('');
+
+      restoreAllPhotos();
+      updateProgress();
+    }
+
+    function toggleItemCheck(id, isChecked) {
+      if (isChecked) {
+        checkedState[id] = true;
+      } else {
+        delete checkedState[id];
+      }
+      const el = document.querySelector(`[data-id="${id}"]`);
+      if (el) {
+        el.classList.toggle('checked', isChecked);
+      }
+      saveChecks();
+    }
+
+    function updateProgress() {
+      const dateIds = DATA.sec2Eras.flatMap(g => g.items.map(i => i.id));
+      const allIds = [
+        ...DATA.sec1.map(i => i.id),
+        ...dateIds,
+        ...DATA.sec3.map(i => i.id),
+        ...DATA.sec4.map(i => i.id),
+        ...DATA.sec5.map(i => i.id),
+        ...DATA.sec6.map(i => i.id),
+        ...DATA.sec7Questions.map(i => i.id)
+      ];
+
+      const total = allIds.length;
+      const done = allIds.filter(id => !!checkedState[id]).length;
+      const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progressText').textContent = `${done} / ${total}`;
+      document.getElementById('progressBarFill').style.width = `${percent}%`;
+    }
+
+    // ==================== ПЛАВНАЯ ПРОКРУТКА И ПОДСВЕТКА АКТИВНОГО РАЗДЕЛА ====================
+    function scrollToSection(sectionId) {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function initScrollSpy() {
+      const navButtons = document.querySelectorAll('.nav-tab');
+      const sections = Array.from(document.querySelectorAll('.page-section'));
+      const floatingBtn = document.getElementById('floatingTopBtn');
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 360) {
+          floatingBtn.classList.add('visible');
+        } else {
+          floatingBtn.classList.remove('visible');
+        }
+
+        let currentId = 'top-hero';
+        const offset = 165;
+        for (const sec of sections) {
+          if (sec.style.display === 'none') continue;
+          const top = sec.offsetTop - offset;
+          if (scrollY >= top) {
+            currentId = sec.id;
+          }
+        }
+
+        navButtons.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.target === currentId);
+        });
+      }, { passive: true });
+    }
+
+    // ==================== РЕЖИМ САМОПРОВЕРКИ ====================
+    let hideAnswersMode = false;
+    function toggleSelfTestMode() {
+      hideAnswersMode = !hideAnswersMode;
+      document.body.classList.toggle('hide-answers', hideAnswersMode);
+      document.querySelectorAll('.revealed').forEach(el => el.classList.remove('revealed'));
+
+      const btn = document.getElementById('toggleAnswersBtn');
+      btn.classList.toggle('active-mode', hideAnswersMode);
+      btn.textContent = hideAnswersMode ? '👁 Показать ответы' : '👁 Скрыть ответы';
+    }
+
+    function revealSingleAnswer(el) {
+      if (document.body.classList.contains('hide-answers')) {
+        el.classList.toggle('revealed');
+      }
+    }
+
+    // ==================== ЖИВОЙ ПОИСК ПО ВСЕЙ СТРАНИЦЕ ====================
+    function handleSearch(rawQuery) {
+      const query = rawQuery.trim().toLowerCase();
+      const clearBtn = document.getElementById('searchClearBtn');
+      const emptyMsg = document.getElementById('emptySearchMsg');
+
+      clearBtn.style.display = query ? 'block' : 'none';
+
+      if (!query) {
+        document.querySelectorAll('.searchable-item, .era-group, .page-section').forEach(el => {
+          el.style.display = '';
+        });
+        emptyMsg.style.display = 'none';
+        return;
+      }
+
+      let visibleCount = 0;
+
+      document.querySelectorAll('.searchable-item').forEach(item => {
+        const match = item.textContent.toLowerCase().includes(query);
+        item.style.display = match ? '' : 'none';
+        if (match) visibleCount++;
+      });
+
+      document.querySelectorAll('.era-group').forEach(group => {
+        const hasVisible = Array.from(group.querySelectorAll('.searchable-item')).some(el => el.style.display !== 'none');
+        group.style.display = hasVisible ? '' : 'none';
+      });
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        if (sec.id === 'top-hero' || sec.id === 'toc') {
+          sec.style.display = 'none';
+          return;
+        }
+        const itemsInside = sec.querySelectorAll('.searchable-item');
+        const hasVisible = Array.from(itemsInside).some(el => el.style.display !== 'none');
+        sec.style.display = hasVisible ? '' : 'none';
+      });
+
+      emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    // ==================== СБРОС ПРОГРЕССА ====================
+    function openResetModal() {
+      document.getElementById('resetModal').classList.add('open');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.remove('open');
+    }
+
+    function confirmResetProgress() {
+      checkedState = {};
+      saveChecks();
+      renderAll();
+      closeResetModal();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initScrollSpy();
+    });
+  </script>
+</body>
+</html>
