@@ -1266,7 +1266,7 @@
           <button class="toc-card" onclick="scrollToSection('sec-3')">
             <span class="toc-num">Раздел 3</span>
             <div class="toc-title">Известные личности</div>
-            <div class="toc-desc">14 выдающихся крымских татар с фото-слотом сверху и описанием.</div>
+            <div class="toc-desc">15 выдающихся крымских татар с фото-слотом сверху и описанием.</div>
             <div class="toc-arrow">Перейти к разделу ↓</div>
           </button>
 
@@ -1996,7 +1996,6 @@ Yüregimde qara qanlar qaynamasın, qurusın!</div>
     ansTr: 'Farklı dolgulara sahip geleneksel bisküvilerdir.',
     ansRu: 'Перевод: Печенье с разными начинками.'
   }
-]
       ],
 
       // РАЗДЕЛ 7.5: Вопросы для подготовки по традициям
@@ -2221,7 +2220,25 @@ Yüregimde qara qanlar qaynamasın, qurusın!</div>
       }
     }
 
+    // Общие фото: файлы из репозитория (author.jpg, p_1.jpg, c_1.jpg и т.д.)
+    function loadSharedPhotos() {
+      const keys = ['author', ...DATA.sec3.map(i => i.id), ...DATA.sec6.map(i => i.id)];
+      const exts = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+      keys.forEach(key => {
+        const tryNext = n => {
+          if (n >= exts.length) return;
+          const url = `${key}.${exts[n]}`;
+          const probe = new Image();
+          probe.onload = () => { if (!photosState[key]) applyPhotoToDom(key, url); };
+          probe.onerror = () => tryNext(n + 1);
+          probe.src = url;
+        };
+        if (!photosState[key]) tryNext(0);
+      });
+    }
+
     function restoreAllPhotos() {
+      loadSharedPhotos();
       Object.keys(photosState).forEach(key => {
         applyPhotoToDom(key, photosState[key]);
       });
